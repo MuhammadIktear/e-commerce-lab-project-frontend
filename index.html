@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Shocta | Home</title>
+    <link rel="icon" href="https://via.placeholder.com/32" type="image/png" sizes="32x32">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html"><b>Shoc</b>ta</a></div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="cart.html">Cart</a>
+                <a href="profile.html">Profile</a>
+                <a href="contact.html">Contact</a>
+                <a href="about.html">About</a>
+                <a href="#clothing">Clothing</a>
+                <a href="#accessories">Accessories</a>
+            </div>
+            <div class="search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="text" id="searchInput" placeholder="Search products..." aria-label="Search products">
+            </div>
+            <div class="user-actions">
+                <a href="cart.html" aria-label="View cart"><i class="fas fa-shopping-cart"><span id="cartBadge">0</span></i></a>
+                <a href="profile.html" aria-label="User profile"><i class="fas fa-user-circle"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="slider">
+            <div><img src="img/img2 copy.png" alt="Sale Banner 1"></div>
+        </section>
+
+    <main>
+        <section id="clothing">
+            <h2>Clothing</h2>
+            <div class="product-grid" id="clothingGrid">
+                <!-- Products will be rendered by scripts.js -->
+            </div>
+        </section>
+        <section id="accessories">
+            <h2>Accessories</h2>
+            <div class="product-grid" id="accessoriesGrid">
+                <!-- Products will be rendered by scripts.js -->
+            </div>
+        </section>
+        <section id="brands">
+            <h2>Top Brands</h2>
+            <div class="brands-grid">
+                <div class="brand-card">
+                    <img src="img/How-to-become-a-Nike-brand-ambassador-1-1.webp" alt="Brand 1">
+                    <h3>Nike</h3>
+                    <p>Leading brand in high-quality clothing.</p>
+                </div>
+                <div class="brand-card">
+                    <img src="img/10189.jpg" alt="Brand 2">
+                    <h3>Louis Vuitton</h3>
+                    <p>Innovative accessories for modern lifestyles.</p>
+                </div>
+                <div class="brand-card">
+                    <img src="img/Adidas-Photos.jpg" alt="Brand 3">
+                    <h3>Adidas</h3>
+                    <p>Trusted name in fashion and durability.</p>
+                </div>
+        </section>
+        <section id="reviews">
+            <h2>Customer Reviews</h2>
+            <div class="reviews-list" id="homeReviews">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Shocta</h3>
+                <p><a href="#clothing">Men Clothing</a></p>
+                <p><a href="#clothing">Women Clothing</a></p>
+                <p><a href="#accessories">Accessories</a></p>
+            </div>
+            <div>
+                <h3>Links</h3>
+                <p><a href="index.html">Home</a></p>
+                <p><a href="about.html">About</a></p>
+                <p><a href="contact.html">Contact</a></p>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>123 Central Avenue</p>
+                <p>Dhaka, Bangladesh</p>
+                <p>support@Shocta.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Shocta. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script>
+    <script src="scripts.js"></script>
+    <script>
+        $(document).ready(function(){
+            $('.slider').slick({
+                autoplay: true,
+                autoplaySpeed: 3000,
+                dots: true,
+                arrows: true
+            });
+        });
+    </script>
+</body>
+</html>
