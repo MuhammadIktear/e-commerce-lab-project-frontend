@@ -79,7 +79,7 @@ async function renderProducts() {
                     <a href="details.html?id=${p.id}">
                         <img src="${mediaBaseUrl}${p.image}" alt="${p.name}">
                         <h3>${p.name}</h3>
-                        <p>$${p.price}</p>
+                        <p>BDT ${p.price}</p>
                     </a>
                 </div>
             `).join('');
@@ -92,7 +92,7 @@ async function renderProducts() {
                     <a href="details.html?id=${p.id}">
                         <img src="${mediaBaseUrl}${p.image}" alt="${p.name}">
                         <h3>${p.name}</h3>
-                        <p>$${p.price}</p>
+                        <p>BDT ${p.price}</p>
                     </a>
                 </div>
             `).join('');
@@ -104,7 +104,7 @@ async function renderProducts() {
                     <a href="details.html?id=${p.id}">
                         <img src="${mediaBaseUrl}${p.image}" alt="${p.name}">
                         <h3>${p.name}</h3>
-                        <p>$${p.price}</p>
+                        <p>BDT ${p.price}</p>
                     </a>
                 </div>
             `).join('');
@@ -124,7 +124,7 @@ async function renderProductDetails() {
         </div>
         <div class="product-info">
             <h2>${product.name}</h2>
-            <p class="price">$${product.price}</p>
+            <p class="price">BDT ${product.price}</p>
             <p class="description">${product.description}</p>
             <button onclick="addToCart(${product.id})">Add to Cart</button>
             <p><a href="reviews.html?id=${product.id}">View Reviews</a></p>
@@ -147,7 +147,7 @@ async function renderRelatedProducts() {
                     <a href="details.html?id=${p.id}">
                         <img src="${mediaBaseUrl}${p.image}" alt="${p.name}"></img>
                         <h3>${p.name}</h3>
-                        <p>$${p.price}</p>
+                        <p>BDT ${p.price}</p>
                     </a>
                 </div>
             `).join('')}
@@ -287,7 +287,7 @@ async function renderCart() {
         <div class="cart-item">
             <img src="${mediaBaseUrl}${item.product.image}" alt="${item.product.name}">
             <h3>${item.product.name}</h3>
-            <p>$${item.product.price}</p>
+            <p>BDT ${item.product.price}</p>
             <div class="quantity-controls">
                 <button onclick="decreaseQuantity(${item.id})">-</button>
                 <span>Quantity: ${item.quantity}</span>
@@ -298,7 +298,7 @@ async function renderCart() {
     `).join('');
 
     totalContainer.innerHTML = `
-        <h3>Total: $${cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0).toFixed(2)}</h3>
+        <h3>Total: BDT ${cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0).toFixed(2)}</h3>
         <button onclick="placeOrder()">Place Order</button>
     `;
 }
@@ -583,7 +583,7 @@ async function searchProducts() {
                         <a href="details.html?id=${p.id}">
                             <img src="${mediaBaseUrl}${p.image}" alt="${p.name}"></img>
                             <h3>${p.name}</h3>
-                            <p>$${p.price}</p>
+                            <p>BDT ${p.price}</p>
                         </a>
                     </div>
                 `).join('');
@@ -595,7 +595,7 @@ async function searchProducts() {
                         <a href="details.html?id=${p.id}">
                             <img src="${mediaBaseUrl}${p.image}" alt="${p.name}"></img>
                             <h3>${p.name}</h3>
-                            <p>$${p.price}</p>
+                            <p>BDT ${p.price}</p>
                         </a>
                     </div>
                 `).join('');
@@ -608,7 +608,7 @@ async function searchProducts() {
                         <a href="details.html?id=${p.id}">
                             <img src="${mediaBaseUrl}${p.image}" alt="${p.name}"></img>
                             <h3>${p.name}</h3>
-                            <p>$${p.price}</p>
+                            <p>BDT ${p.price}</p>
                         </a>
                     </div>
                 `).join('');
