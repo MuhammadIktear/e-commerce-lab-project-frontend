@@ -1,10 +1,37 @@
 const API_BASE_URL = 'https://e-commerce-lab-project.onrender.com/api/';
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
-function updateCartBadge() {
-    const badges = document.querySelectorAll('#cartBadge');
-    badges.forEach(badge => badge.textContent = cart.length);
+const mediaBaseUrl = 'https://e-commerce-lab-project.onrender.com/';
+
+function isLoggedIn() {
+    return !!localStorage.getItem('authToken');
 }
+
+async function updateCartBadge() {
+    const token = localStorage.getItem('authToken');
+    if (!token) {
+        document.getElementById('cartBadge').textContent = 0;
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_BASE_URL}cart/`, {
+            headers: { 'Authorization': `Token ${token}` }
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            const totalItems = data.items ? data.items.reduce((sum, item) => sum + item.quantity, 0) : 0;
+            document.getElementById('cartBadge').textContent = totalItems;
+        } else {
+            document.getElementById('cartBadge').textContent = 0;
+        }
+    } catch (error) {
+        console.error('Error fetching cart:', error);
+        document.getElementById('cartBadge').textContent = 0;
+    }
+}
+
 
 async function fetchProducts() {
     try {
@@ -35,35 +62,53 @@ async function fetchRelatedProducts(id) {
         return [];
     }
 }
-const mediaBaseUrl = 'https://e-commerce-lab-project.onrender.com/';
+
 async function renderProducts() {
     const clothingGrid = document.getElementById('clothingGrid');
     const accessoriesGrid = document.getElementById('accessoriesGrid');
-    if (!clothingGrid || !accessoriesGrid) return;
-    const products = await fetchProducts();
-    clothingGrid.innerHTML = products
-        .filter(p => p.category === 'clothing')
-        .map(p => `
-            <div class="product-card">
-                <a href="details.html?id=${p.id}">
-                    <img src="${mediaBaseUrl}${p.image}" alt="${p.name}"></img>
-                    <h3>${p.name}</h3>
-                    <p>$${p.price}</p>
-                </a>
-            </div>
-        `).join('');
+    const allProductsGrid = document.getElementById('allProductsGrid');
+    if (!clothingGrid && !accessoriesGrid && !allProductsGrid) return;
 
-    accessoriesGrid.innerHTML = products
-        .filter(p => p.category === 'accessories')
-        .map(p => `
-            <div class="product-card">
-                <a href="details.html?id=${p.id}">
-                    <img src="${mediaBaseUrl}${p.image}" alt="${p.name}"></img>
-                    <h3>${p.name}</h3>
-                    <p>$${p.price}</p>
-                </a>
-            </div>
-        `).join('');
+    const products = await fetchProducts();
+
+    if (clothingGrid) {
+        clothingGrid.innerHTML = products
+            .filter(p => p.category === 'clothing')
+            .map(p => `
+                <div class="product-card">
+                    <a href="details.html?id=${p.id}">
+                        <img src="${mediaBaseUrl}${p.image}" alt="${p.name}">
+                        <h3>${p.name}</h3>
+                        <p>$${p.price}</p>
+                    </a>
+                </div>
+            `).join('');
+    }
+    if (accessoriesGrid) {
+        accessoriesGrid.innerHTML = products
+            .filter(p => p.category === 'accessories')
+            .map(p => `
+                <div class="product-card">
+                    <a href="details.html?id=${p.id}">
+                        <img src="${mediaBaseUrl}${p.image}" alt="${p.name}">
+                        <h3>${p.name}</h3>
+                        <p>$${p.price}</p>
+                    </a>
+                </div>
+            `).join('');
+    }
+    if (allProductsGrid) {
+        allProductsGrid.innerHTML = products
+            .map(p => `
+                <div class="product-card">
+                    <a href="details.html?id=${p.id}">
+                        <img src="${mediaBaseUrl}${p.image}" alt="${p.name}">
+                        <h3>${p.name}</h3>
+                        <p>$${p.price}</p>
+                    </a>
+                </div>
+            `).join('');
+    }
 }
 
 async function renderProductDetails() {
@@ -208,6 +253,7 @@ async function renderHomeReviews() {
         </div>
     `).join('') : '<p>No featured reviews available.</p>';
 }
+
 async function fetchCart() {
     const token = localStorage.getItem('authToken');
     try {
@@ -258,6 +304,12 @@ async function renderCart() {
 }
 
 async function addToCart(productId) {
+    if (!isLoggedIn()) {
+        alert('Please sign in to add items to your cart.');
+        window.location.href = '/signin.html';
+        return;
+    }
+
     const token = localStorage.getItem('authToken');
     try {
         const response = await fetch(`${API_BASE_URL}cart/add/`, {
@@ -379,6 +431,7 @@ async function fetchProfile() {
     }
 }
 
+// Render user profile
 async function renderProfile() {
     const container = document.getElementById('profileDetails');
     if (!container) return;
@@ -397,6 +450,7 @@ async function renderProfile() {
     `;
 }
 
+// Edit user profile
 async function editProfile() {
     const name = prompt('Enter new name:');
     const address = prompt('Enter new address:');
@@ -421,6 +475,20 @@ async function editProfile() {
     }
 }
 
+
+  const profileLink = document.querySelector('a[aria-label="User profile"]');
+
+  profileLink?.addEventListener('click', (e) => {
+    const token = localStorage.getItem('authToken');
+    if (!token) {
+      e.preventDefault(); 
+      alert('Please sign in to view your profile.');
+      window.location.href = '/signin.html'; 
+    }
+  });
+
+
+// Handle Sign Up form submission
 async function handleSignUp() {
     const form = document.getElementById('signupForm');
     if (!form) return;
@@ -464,7 +532,7 @@ async function handleSignUp() {
     });
 }
 
-
+// Handle Sign In form submission
 async function handleSignIn() {
     const form = document.getElementById('signinForm');
     if (!form) return;
@@ -473,8 +541,6 @@ async function handleSignIn() {
         e.preventDefault();
         const email = document.getElementById('email').value;
         const password = document.getElementById('password').value;
-        console.log('Password input element:', document.getElementById('password'));
-        console.log('Password value:', document.getElementById('password').value);
 
         try {
             const response = await fetch(`${API_BASE_URL}auth/signin/`, {
